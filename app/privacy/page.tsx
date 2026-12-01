@@ -23,7 +23,7 @@ export default function Privacy() {
       <h2>Security</h2>
       <p>Data is stored with access controls so that patients see only their own records. No online service is perfectly secure, so please keep your login code private.</p>
       <h2>Contact and grievances</h2>
-      <p>{SITE.owner}, {SITE.email}, {SITE.phone}, {SITE.address}.</p>
+      <p>{SITE.owner}, {SITE.email}, {SITE.address}.</p>
     </main>
   );
 }
