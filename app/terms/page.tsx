@@ -24,7 +24,7 @@ export default function Terms() {
       <p>To the extent the law allows, we are not liable for loss arising from the use of the service, or from delays or technical problems outside our control, beyond the fee you paid for the consultation concerned.</p>
       <h2>Changes and law</h2>
       <p>We may update these terms, and the updated date above will change. These terms are governed by the laws of India, and the courts at Vaishali, Bihar have jurisdiction.</p>
-      <p>Contact: {SITE.email}, {SITE.phone}.</p>
+      <p>Contact: {SITE.email}.</p>
     </main>
   );
 }
