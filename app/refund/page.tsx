@@ -6,7 +6,7 @@ export default function Refund() {
       <h1>Refund and Cancellation Policy</h1>
       <p>Last updated: {SITE.updated}</p>
       <h2>Cancelling</h2>
-      <p>To cancel a paid booking, email {SITE.email} or call {SITE.phone}, quoting your name and appointment time. Cancel at least 2 hours before the start time.</p>
+      <p>To cancel a paid booking, email {SITE.email}, quoting your name and appointment time. Cancel at least 2 hours before the start time.</p>
       <h2>When you get a full refund</h2>
       <ul>
         <li>You cancel at least 2 hours before the appointment.</li>
@@ -25,7 +25,7 @@ export default function Refund() {
       <p>If payment is not completed within 20 minutes, the booking is cancelled automatically and nothing is charged.</p>
       <h2>Delivery</h2>
       <p>The service is delivered online by video. Nothing is shipped.</p>
-      <p>Questions: {SITE.email}, {SITE.phone}.</p>
+      <p>Questions: {SITE.email}.</p>
     </main>
   );
 }
