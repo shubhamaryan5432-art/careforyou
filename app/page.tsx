@@ -636,7 +636,7 @@ export default async function Home() {
                 Patient Login
               </Link>
             )}
-                      {isPatientView && (
+          {isPatientView && (
               <Link href="/doctors" className="cb-btn cb-btn-primary cb-btn-sm">
                 Consult Now
               </Link>
