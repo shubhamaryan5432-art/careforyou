@@ -717,7 +717,7 @@ export default async function Home() {
 
                 <div className="cb-doc-center">
                   <img
-                    src="/1794655300202.png"
+                    src="/doctor.jpg"
                     alt="Registered Doctor on Care for You"
                     className="cb-doc-photo"
                   />
