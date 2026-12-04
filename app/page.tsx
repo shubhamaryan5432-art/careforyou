@@ -579,7 +579,6 @@ export default async function Home() {
 
   let role = "";
   if (user) {
-      const isPatientView = role !== "doctor" && role !== "admin";
     const { data } = await sb
       .from("profiles")
       .select("role")
@@ -587,6 +586,7 @@ export default async function Home() {
       .single();
     role = data?.role ?? "";
   }
+    const isPatientView = role !== "doctor" && role !== "admin";
 
   const steps = [
     [
