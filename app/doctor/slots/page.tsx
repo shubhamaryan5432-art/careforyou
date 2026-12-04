@@ -3,26 +3,27 @@ import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 
 const IST = "Asia/Kolkata";
+const START = "14:00"; // 2 PM
+const END = "18:00"; // 6 PM
+const MINS = 30;
 
 async function addSlots(formData: FormData) {
   "use server";
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
-  const date = String(formData.get("date"));
-  const from = String(formData.get("from"));
-  const to = String(formData.get("to"));
-  const mins = Math.min(120, Math.max(10, Number(formData.get("mins")) || 15));
-  const start = new Date(`${date}T${from}:00+05:30`).getTime();
-  const end = new Date(`${date}T${to}:00+05:30`).getTime();
-  if (isNaN(start) || isNaN(end) || end <= start || start < Date.now()) return;
+  const date = String(formData.get("date") ?? "");
+  const start = new Date(`${date}T${START}:00+05:30`).getTime();
+  const end = new Date(`${date}T${END}:00+05:30`).getTime();
+  if (isNaN(start) || isNaN(end)) return;
 
   const rows: { doctor_id: string; starts_at: string; ends_at: string }[] = [];
-  for (let t = start; t + mins * 60000 <= end && rows.length < 48; t += mins * 60000) {
+  for (let t = start; t + MINS * 60000 <= end; t += MINS * 60000) {
+    if (t <= Date.now()) continue;
     rows.push({
       doctor_id: user.id,
       starts_at: new Date(t).toISOString(),
-      ends_at: new Date(t + mins * 60000).toISOString(),
+      ends_at: new Date(t + MINS * 60000).toISOString(),
     });
   }
   if (rows.length) {
@@ -69,14 +70,13 @@ export default async function Slots() {
   return (
     <main style={{ maxWidth: 520, margin: "40px auto", padding: 16 }}>
       <h1>My available times</h1>
-      <p>Times are in Indian time (IST). Add a window and it is split into slots.</p>
+      <p>Pick a date you are available. Slots are created automatically from 2:00 PM to 6:00 PM (Indian time), in 30-minute slots.</p>
 
       <form action={addSlots} style={{ display: "grid", gap: 10, margin: "16px 0" }}>
-        <label>Date<input type="date" name="date" min={today} required style={{ display: "block", width: "100%" }} /></label>
-        <label>From<input type="time" name="from" required style={{ display: "block", width: "100%" }} /></label>
-        <label>To<input type="time" name="to" required style={{ display: "block", width: "100%" }} /></label>
-        <label>Minutes per consult<input type="number" name="mins" defaultValue={15} min={10} max={120} style={{ display: "block", width: "100%" }} /></label>
-        <button type="submit">Add slots</button>
+        <label>Date
+          <input type="date" name="date" min={today} required style={{ display: "block", width: "100%", padding: 8 }} />
+        </label>
+        <button type="submit" style={{ padding: "10px 16px", fontSize: 16 }}>Add this day (2 PM to 6 PM)</button>
       </form>
 
       <h2>Upcoming slots</h2>
