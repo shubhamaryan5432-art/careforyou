@@ -579,6 +579,7 @@ export default async function Home() {
 
   let role = "";
   if (user) {
+      const isPatientView = role !== "doctor" && role !== "admin";
     const { data } = await sb
       .from("profiles")
       .select("role")
@@ -635,9 +636,11 @@ export default async function Home() {
                 Patient Login
               </Link>
             )}
-            <Link href="/doctors" className="cb-btn cb-btn-primary cb-btn-sm">
-              Consult Now
-            </Link>
+                      {isPatientView && (
+              <Link href="/doctors" className="cb-btn cb-btn-primary cb-btn-sm">
+                Consult Now
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -683,19 +686,16 @@ export default async function Home() {
                 <div className="cb-quick-left">
                   <div className="cb-quick-icon">🦷</div>
                   <div>
-                    <div className="cb-quick-meta">Video / Voice • Online Care</div>
+                    <div className="cb-quick-meta">Coming soon</div>
                     <div className="cb-quick-title">Dental Surgeon</div>
                     <div className="cb-quick-sub">
                       Toothache, gum care, sensitivity & second opinions
                     </div>
                   </div>
                 </div>
-                <Link
-                  href="/doctors?speciality=dental"
-                  className="cb-btn cb-btn-primary cb-btn-sm"
-                >
-                  Book Now →
-                </Link>
+                                <span className="cb-btn cb-btn-outline cb-btn-sm" style={{ opacity: 0.6, cursor: "default", pointerEvents: "none" }}>
+                  Coming soon
+                </span>
               </div>
             </div>
 
@@ -798,12 +798,9 @@ export default async function Home() {
                 Prompt guidance for dental pain, swelling, oral hygiene, medication
                 advice, and pre-procedure evaluations from home.
               </p>
-              <Link
-                href="/doctors?speciality=dental"
-                className="cb-btn cb-btn-outline cb-btn-sm"
-              >
-                View Dental Surgeons →
-              </Link>
+              <span className="cb-btn cb-btn-outline cb-btn-sm" style={{ opacity: 0.6, cursor: "default", pointerEvents: "none" }}>
+                Coming soon
+              </span>
             </div>
           </div>
         </div>
@@ -849,9 +846,11 @@ export default async function Home() {
                 </Link>
               </p>
             </div>
-            <Link href="/doctors" className="cb-btn cb-btn-accent">
-              Find a Doctor Now
-            </Link>
+            {isPatientView && (
+              <Link href="/doctors" className="cb-btn cb-btn-accent">
+                Find a Doctor Now
+              </Link>
+            )}
           </div>
 
           {/* Authenticated User Quick Dashboard */}
