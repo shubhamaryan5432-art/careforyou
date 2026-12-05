@@ -652,7 +652,7 @@ export default async function Home() {
           <div>
             <div className="cb-live-pill">
               <span className="cb-dot" />
-              <span>Registered Doctors Online • Video & Voice Visits</span>
+              <span>Registered Doctors Online • Video & Voice</span>
             </div>
 
             <h1>
@@ -660,8 +660,7 @@ export default async function Home() {
             </h1>
 
             <p className="cb-hero-sub">
-              Skip waiting rooms and travel. Choose a registered physician or dental
-              surgeon, pay securely by UPI, and receive your digital prescription right
+              Skip waiting rooms and travel. Choose a registered doctor, pay securely by UPI, and receive your digital prescription right
               after your call.
             </p>
 
