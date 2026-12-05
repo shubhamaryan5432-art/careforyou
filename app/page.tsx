@@ -878,6 +878,9 @@ export default async function Home() {
                     <Link href="/doctor/profile" className="cb-btn cb-btn-outline cb-btn-sm">
                       My Doctor Profile
                     </Link>
+                                        <Link href="/doctor/coupons" className="cb-btn cb-btn-outline cb-btn-sm">
+                      My Coupons
+                    </Link>
                   </>
                 )}
 
