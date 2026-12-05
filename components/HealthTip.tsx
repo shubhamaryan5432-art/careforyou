@@ -43,7 +43,6 @@ export default function HealthTip() {
         HEALTH TIP OF THE DAY
       </div>
       <p style={{ margin: "8px auto 4px", maxWidth: 720, fontSize: 18, color: "#123b42" }}>💚 {tip}</p>
-      <div style={{ fontSize: 12, color: "#6a868b" }}>General information, not medical advice.</div>
     </section>
   );
 }
