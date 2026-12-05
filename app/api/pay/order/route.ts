@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { priceWithCoupon } from "@/lib/coupons";
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
@@ -21,8 +22,19 @@ export async function POST(req: Request) {
   }
   const db = supabaseAdmin();
   const { data: doc } = await db.from("doctors").select("fee_inr").eq("id", appt.doctor_id).single();
-  const amount = Number(doc?.fee_inr) || 0;
+  let amount = Number(doc?.fee_inr) || 0;
   if (amount < 1) return fail("This doctor's fee is not set.", 400);
+
+  let couponId: string | null = null;
+  let discount = 0;
+  const code = String(body.code ?? "").trim();
+  if (code) {
+    const r = await priceWithCoupon({ code, doctorId: appt.doctor_id, patientId: user.id, fee: amount });
+    if (!r.ok) return fail(r.error, 400);
+    amount = r.final;
+    discount = r.discount;
+    couponId = r.couponId;
+  }
 
   const basic = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString("base64");
   const r = await fetch("https://api.razorpay.com/v1/orders", {
@@ -37,6 +49,12 @@ export async function POST(req: Request) {
   });
   const order = await r.json();
   if (!r.ok) return fail("Could not start payment. Please try again.", 502);
-  await db.from("payments").insert({ appointment_id: appt.id, razorpay_order_id: order.id, amount_inr: amount });
+  await db.from("payments").insert({
+    appointment_id: appt.id,
+    razorpay_order_id: order.id,
+    amount_inr: amount,
+    coupon_id: couponId,
+    discount_inr: discount,
+  });
   return NextResponse.json({ orderId: order.id, amount: order.amount, keyId: process.env.RAZORPAY_KEY_ID });
 }
