@@ -579,10 +579,12 @@ export default async function Home() {
   } = await sb.auth.getUser();
 
   let role = "";
+    let fullName = "";
+  let regNo = "";
   if (user) {
     const { data } = await sb
       .from("profiles")
-      .select("role")
+      .select("role, full_name, registration_no")
       .eq("id", user.id)
       .single();
     role = data?.role ?? "";
@@ -862,13 +864,21 @@ export default async function Home() {
                   SIGNED IN ACCOUNT
                 </div>
                 <div style={{ fontWeight: 700, fontSize: "0.98rem" }}>
-                  {user.email ?? user.phone}
+                   {fullName || "Your account"}
+                </div>
+                <div style={{ fontSize: "0.85rem", color: "var(--text-light)" }}>
+                  {regNo ? `Patient ID: ${regNo}` : ""}
                 </div>
               </div>
 
               <div className="cb-account-links">
                 <Link href="/appointments" className="cb-btn cb-btn-primary cb-btn-sm">
                   My Appointments
+                                  {role === "patient" && (
+                  <Link href="/prescriptions" className="cb-btn cb-btn-outline cb-btn-sm">
+                    My Prescriptions
+                  </Link>
+                )}
                 </Link>
 
                 {role === "doctor" && (
