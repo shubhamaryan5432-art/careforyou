@@ -861,10 +861,10 @@ export default async function Home() {
             <div className="cb-account-box">
               <div>
                 <div style={{ fontSize: "0.78rem", color: "var(--text-light)", fontWeight: 600 }}>
-                  SIGNED IN ACCOUNT
+                  SIGNED IN AS
                 </div>
                 <div style={{ fontWeight: 700, fontSize: "0.98rem" }}>
-                   {fullName || "Your account"}
+                {fullName || (role === "patient" ? <Link href="/welcome" style={{ textDecoration: "underline" }}>Add your name</Link> : "Your account")}
                 </div>
                 <div style={{ fontSize: "0.85rem", color: "var(--text-light)" }}>
                   {regNo ? `Patient ID: ${regNo}` : ""}
