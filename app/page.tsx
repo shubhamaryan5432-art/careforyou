@@ -579,7 +579,7 @@ export default async function Home() {
   } = await sb.auth.getUser();
 
   let role = "";
-    let fullName = "";
+  let fullName = "";
   let regNo = "";
   if (user) {
     const { data } = await sb
@@ -588,6 +588,8 @@ export default async function Home() {
       .eq("id", user.id)
       .single();
     role = data?.role ?? "";
+    fullName = data?.full_name ?? "";
+    regNo = data?.registration_no ?? "";
   }
     const isPatientView = role !== "doctor" && role !== "admin";
 
