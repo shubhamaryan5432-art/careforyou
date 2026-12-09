@@ -48,7 +48,7 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
   const { data } = await sb.from("prescriptions").select("*").eq("appointment_id", id).maybeSingle();
   const rx = data as Rx | null;
   if (!rx) redirect("/appointments");
-  const { data: pt } = await sb.from("profiles").select("full_name, registration_no"id", rx.patient_id).maybeSingle();
+    const { data: pt } = await sb.from("profiles").select("full_name, registration_no").eq("id", rx.patient_id).maybeSingle();
   const { data: ap } = await sb.from("appointments").select("slots(starts_at)").eq("id", id).maybeSingle();
   const s = (ap as unknown as { slots: SlotRow | SlotRow[] | null } | null)?.slots;
   const slot = Array.isArray(s) ? s[0] : s;
