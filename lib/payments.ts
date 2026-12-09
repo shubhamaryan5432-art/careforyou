@@ -30,6 +30,21 @@ async function redeem(pay: Pay) {
   });
 }
 
+async function assignReg(appointmentId: string) {
+  try {
+    const db = supabaseAdmin();
+    const { data: a } = await db
+      .from("appointments")
+      .select("patient_id, doctor_id")
+      .eq("id", appointmentId)
+      .single();
+    if (!a) return;
+    await db.rpc("assign_registration", { p_patient: a.patient_id, p_doctor: a.doctor_id });
+  } catch (e) {
+    console.error("assignReg failed", e instanceof Error ? e.message : e);
+  }
+}
+
 async function notifyDoctor(pay: Pay) {
   try {
     const db = supabaseAdmin();
@@ -42,7 +57,11 @@ async function notifyDoctor(pay: Pay) {
     const { data: doc } = await db.auth.admin.getUserById(a.doctor_id);
     const to = doc?.user?.email;
     if (!to) return;
-    const { data: pt } = await db.from("profiles").select("full_name").eq("id", a.patient_id).maybeSingle();
+    const { data: pt } = await db
+      .from("profiles")
+      .select("full_name, registration_no")
+      .eq("id", a.patient_id)
+      .maybeSingle();
     const raw = a.slots as unknown as SlotRow | SlotRow[] | null;
     const s = Array.isArray(raw) ? raw[0] : raw;
     const when = s
@@ -56,6 +75,7 @@ async function notifyDoctor(pay: Pay) {
       "You have a new paid booking on Care for You.",
       "",
       `Patient: ${name}`,
+      `Patient ID: ${pt?.registration_no ?? "Not assigned"}`,
       `When: ${when} (IST)`,
       `Reason: ${a.reason || "Not given"}`,
       `Amount paid: ₹${pay.amount_inr}`,
@@ -87,10 +107,12 @@ export async function markPaid(orderId: string, paymentId: string) {
       .eq("id", pay.appointment_id)
       .eq("status", "pending_payment")
       .select("id");
+    await assignReg(pay.appointment_id);
     if (changed && changed.length > 0) await notifyDoctor(pay);
     await db.from("payments").update({ status: "paid", razorpay_payment_id: paymentId, paid_at: now }).eq("id", pay.id);
     await redeem(pay);
   } else if (appt?.status === "confirmed" || appt?.status === "completed") {
+    await assignReg(pay.appointment_id);
     await db.from("payments").update({ status: "paid", razorpay_payment_id: paymentId, paid_at: now }).eq("id", pay.id);
     await redeem(pay);
   } else {
