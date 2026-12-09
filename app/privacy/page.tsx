@@ -11,6 +11,7 @@ export default function Privacy() {
         <li>Booking details: the doctor, the time, and the reason you give.</li>
         <li>Health details you share for a consultation, such as age, gender, weight, height, vitals, history, and the prescription written for you.</li>
         <li>Payment references from Razorpay. We do not see or store your UPI PIN or bank details.</li>
+        <li>An optional profile photo, if you choose to upload one.</li>
       </ul>
       <h2>Why we use it</h2>
       <p>To run your booking and consultation, to let the doctor write your prescription, to take payment, and to send you login codes and booking messages. We do not sell your data and we do not use it for advertising.</p>
