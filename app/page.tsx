@@ -581,6 +581,7 @@ export default async function Home() {
   let role = "";
   let fullName = "";
   let regNo = "";
+  let photoUrl = "";
   if (user) {
     const { data } = await sb
       .from("profiles")
@@ -590,6 +591,8 @@ export default async function Home() {
     role = data?.role ?? "";
     fullName = data?.full_name ?? "";
     regNo = data?.registration_no ?? "";
+    const { data: sg } = await sb.storage.from("avatars").createSignedUrl(`${user.id}/avatar.jpg`, 3600);
+    photoUrl = sg?.signedUrl ?? "";
   }
     const isPatientView = role !== "doctor" && role !== "admin";
 
@@ -879,6 +882,11 @@ export default async function Home() {
                                   {role === "patient" && (
                   <Link href="/prescriptions" className="cb-btn cb-btn-outline cb-btn-sm">
                     My Prescriptions
+                  </Link>
+                )}
+                                  {role === "patient" && (
+                  <Link href="/profile" className="cb-btn cb-btn-outline cb-btn-sm">
+                    My Profile
                   </Link>
                 )}
                 </Link>
