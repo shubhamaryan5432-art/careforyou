@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { SITE } from "@/lib/site";
 import HealthTip from "@/components/HealthTip";
+import Concerns from "@/components/Concerns";
 
 async function signOut() {
   "use server";
@@ -814,6 +815,7 @@ export default async function Home() {
       </section>
 
             <HealthTip />
+            <Concerns />
       {/* How It Works */}
       <section id="how" className="cb-section cb-section-sage">
         <div className="cb-container">
