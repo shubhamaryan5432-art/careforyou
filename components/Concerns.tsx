@@ -9,9 +9,13 @@ const CONCERNS: [string, string][] = [
   ["💪", "Body and joint pain"],
   ["🩺", "BP and sugar check-up"],
   ["😴", "Weakness and tiredness"],
+  ["🍼", "Newborn care advice"],
+  ["🌸", "Women and teen health"],
+  ["🧠", "Stress, anxiety and mood"],
 ];
 
 export default function Concerns() {
+  const note = { margin: "6px 0", fontSize: 14, color: "#4a6b71" } as const;
   return (
     <section className="cb-section">
       <div className="cb-container">
@@ -36,9 +40,11 @@ export default function Concerns() {
             </Link>
           ))}
         </div>
-        <p style={{ marginTop: 16, fontSize: 14, color: "#4a6b71", textAlign: "center" }}>
-          For chest pain, severe breathing trouble, heavy bleeding or fainting, call 112 or go to the nearest hospital.
-        </p>
+        <div style={{ marginTop: 16, textAlign: "center" }}>
+          <p style={note}>For chest pain, severe breathing trouble, heavy bleeding or fainting, call 112 or go to the nearest hospital.</p>
+          <p style={note}>A newborn with fever, poor feeding, fast or difficult breathing, or yellow skin needs to be seen at a hospital without delay.</p>
+          <p style={note}>If you or someone you know is in distress or thinking of self-harm, call Tele-MANAS on 14416 (free, 24 hours) or 112.</p>
+        </div>
       </div>
     </section>
   );
