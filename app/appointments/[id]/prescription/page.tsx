@@ -27,18 +27,44 @@ const NOTES = [
 
 function Row({ k, v }: { k: string; v: string | number | null | undefined }) {
   if (v === null || v === undefined || v === "") return null;
-  return <div style={{ margin: "4px 0" }}><b>{k}:</b> {v}</div>;
+  return <div className="row"><b>{k}</b><span>{v}</span></div>;
 }
 
 function Line({ items }: { items: [string, string | number | null | undefined][] }) {
   const shown = items.filter(([, v]) => v !== null && v !== undefined && v !== "");
   if (shown.length === 0) return null;
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "3px 18px", margin: "4px 0" }}>
-      {shown.map(([k, v]) => <span key={k}><b>{k}:</b> {v}</span>)}
-    </div>
-  );
+  return <div className="line">{shown.map(([k, v]) => <span key={k}><b>{k}:</b> {v}</span>)}</div>;
 }
+
+const css = `
+  .sheet { --m: #4A0E1F; --tint: #F8ECEF; display: flex; flex-direction: column; min-height: 265mm; margin-top: 12px; padding: 24px; box-sizing: border-box; background: #fff; color: #1a1a1a; border: 1px solid #ddd; font-size: 14px; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet * { box-sizing: border-box; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--m); font-size: 24px; font-weight: 800; }
+  .mark { width: 38px; height: 38px; border-radius: 10px; background: var(--m); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
+  .brand small { display: block; font-size: 11px; font-weight: 500; color: #555; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; padding-bottom: 10px; border-bottom: 3px solid var(--m); }
+  .doc { text-align: right; font-size: 12.5px; }
+  .doc strong { display: block; font-size: 17px; color: var(--m); }
+  .patient { background: var(--tint); border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+  .line { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 2px 0; }
+  .sheet h3 { margin: 12px 0 4px; padding-bottom: 2px; font-size: 13.5px; color: var(--m); border-bottom: 1px solid #E3C9CF; }
+  .row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; margin: 3px 0; white-space: pre-line; }
+  .row b { color: var(--m); }
+  .rx { font-size: 22px; }
+  .sheet ol { margin: 4px 0; padding-left: 22px; }
+  .sheet li { margin: 3px 0; }
+  .sig { margin-top: auto; padding-top: 16px; display: flex; justify-content: flex-end; break-inside: avoid; }
+  .sig > div { min-width: 240px; text-align: center; }
+  .sig img { display: block; margin: 0 auto; max-width: 200px; max-height: 70px; opacity: 0.6; }
+  .sign { border-top: 1px solid var(--m); margin-top: 4px; padding-top: 4px; font-size: 12px; }
+  .notes { margin-top: 12px; padding-top: 6px; border-top: 2px solid var(--m); font-size: 10.5px; line-height: 1.3; color: #333; break-inside: avoid; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    .no-print { display: none !important; }
+    main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+    .sheet { border: none; padding: 0; margin: 0; font-size: 13px; }
+  }
+`;
 
 export default async function PrescriptionView({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -63,41 +89,28 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
 
   return (
     <main style={{ maxWidth: 720, margin: "24px auto", padding: 16 }}>
-      <style>{`
-        @media print {
-          @page { size: A4; margin: 10mm; }
-          .no-print { display: none !important; }
-          main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
-          .sheet { border: none !important; padding: 0 !important; font-size: 13px !important; line-height: 1.45 !important; height: 255mm !important; min-height: 0 !important; box-sizing: border-box !important; }
-          .sheet h2 { font-size: 20px !important; }
-          .sheet ol, .sheet ul { margin: 3px 0 !important; padding-left: 20px !important; }
-          .sig img { max-height: 70px !important; width: auto !important; }
-          .notes { font-size: 10.5px !important; line-height: 1.3 !important; }
-        }
-      `}</style>
+      <style>{css}</style>
       <div className="no-print" style={{ display: "flex", gap: 16, alignItems: "center" }}>
         <Link href="/appointments">Back</Link>
         <PrintButton />
       </div>
-      <div className="sheet" style={{ border: "1px solid #333", padding: 20, marginTop: 12, display: "flex", flexDirection: "column", minHeight: "250mm", boxSizing: "border-box" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, borderBottom: "2px solid #333", paddingBottom: 8 }}>
-          <div>
-            <h2 style={{ margin: 0 }}>{drName}</h2>
-            {di?.qualification && <div>{di.qualification}</div>}
-            {di?.specialty && <div>{di.specialty}</div>}
-            {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
+
+      <div className="sheet">
+        <div className="head">
+          <div className="brand">
+            <span className="mark">✚</span>
+            <div>Care for You<small>Teleconsultation</small></div>
           </div>
-          <div style={{ textAlign: "right" }}>
-            {di?.contact_phone && <div>Phone: {di.contact_phone}</div>}
-            {di?.contact_email && <div>{di.contact_email}</div>}
-            <div>Care for You teleconsultation</div>
+          <div className="doc">
+            <strong>{drName}</strong>
+            <div>{[di?.qualification, di?.specialty].filter(Boolean).join(", ")}</div>
+            {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
+            <div>{[di?.contact_phone, di?.contact_email].filter(Boolean).join(" | ")}</div>
           </div>
         </div>
 
-        <div style={{ margin: "10px 0" }}>
-          <Row k="Patient" v={pt?.full_name} />
-          <Row k="Patient Reg. No." v={pt?.registration_no} />
-
+        <div className="patient">
+          <Line items={[["Patient", pt?.full_name], ["Reg. No.", pt?.registration_no], ["Consultation", slot ? fmt(slot.starts_at) + " (IST)" : null]]} />
           <Line items={[
             ["Age", rx.patient_age],
             ["Gender", rx.patient_gender],
@@ -105,51 +118,46 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
             ["Height", rx.height_cm ? `${rx.height_cm} cm` : null],
             ["BMI", bmi],
           ]} />
-          <Row k="Consultation" v={slot ? fmt(slot.starts_at) + " (IST)" : null} />
         </div>
 
         {hasVitals && (
-          <div style={{ margin: "10px 0" }}>
-            <b>Vitals (as reported)</b>
-            <Line items={[
-              ["BP", v.bp],
-              ["Pulse", v.pulse],
-              ["Temperature", v.temp],
-              ["SpO2%", v.spo2],
-            ]} />
-          </div>
+          <>
+            <h3>Vitals (as reported)</h3>
+            <Line items={[["BP", v.bp], ["Pulse", v.pulse], ["Temperature", v.temp], ["SpO2%", v.spo2]]} />
+          </>
         )}
 
+        {(rx.past_history || rx.family_history || rx.investigations) && <h3>History and investigations</h3>}
         <Row k="Past history" v={rx.past_history} />
         <Row k="Family history" v={rx.family_history} />
         <Row k="Investigations" v={rx.investigations} />
-        <Row k="Diagnosis (provisional)" v={rx.diagnosis} />
 
-        <div style={{ margin: "10px 0" }}>
-          <b>Medicines</b>
-          <ol style={{ margin: "4px 0" }}>{(rx.medicines ?? []).map((m, i) => <li key={i}>{m}</li>)}</ol>
-        </div>
+        <h3>Diagnosis (provisional)</h3>
+        <div>{rx.diagnosis}</div>
+
+        <h3><span className="rx">℞</span> Medicines</h3>
+        <ol>{(rx.medicines ?? []).map((m, i) => <li key={i}>{m}</li>)}</ol>
+
+        {(rx.advice || rx.follow_up) && <h3>Plan</h3>}
         <Row k="Advice" v={rx.advice} />
         <Row k="Follow-up" v={rx.follow_up} />
 
-        <div className="sig" style={{ marginTop: "auto", paddingTop: 24, display: "flex", justifyContent: "flex-end" }}>
-          <div style={{ textAlign: "center", minWidth: 240 }}>
-            {di?.signature && (
-              <img src={di.signature} alt="Doctor signature" style={{ display: "block", margin: "0 auto", maxWidth: 200, height: "auto", opacity: 0.6 }} />
-            )}
-            <div style={{ borderTop: "1px solid #333", marginTop: 4, paddingTop: 4 }}>
+        <div className="sig">
+          <div>
+            {di?.signature && <img src={di.signature} alt="Doctor signature" />}
+            <div className="sign">
               <b>{drName}</b>
               {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
-              <div style={{ fontSize: 12 }}>Electronically signed on {fmt(rx.signed_at)} (IST)</div>
+              <div>Electronically signed on {fmt(rx.signed_at)} (IST)</div>
             </div>
           </div>
         </div>
 
-        <div className="notes" style={{ marginTop: 14, borderTop: "1px solid #999", paddingTop: 6, fontSize: 13 }}>
+        <div className="notes">
           <b>Note:</b>
-          <ol style={{ margin: "3px 0" }}>{NOTES.map((n, i) => <li key={i}>{n}</li>)}</ol>
+          <ol>{NOTES.map((n, i) => <li key={i}>{n}</li>)}</ol>
         </div>
       </div>
     </main>
   );
-                                                                    }
+}
