@@ -24,6 +24,8 @@ export default async function Appointments() {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
+  const { data: me } = await sb.from("profiles").select("role").eq("id", user.id).single();
+  const isPatient = me?.role !== "doctor" && me?.role !== "admin";
   await sb.rpc("expire_unpaid");
   const { data } = await sb
     .from("appointments")
@@ -54,7 +56,7 @@ export default async function Appointments() {
   return (
     <main style={{ maxWidth: 520, margin: "40px auto", padding: 16 }}>
       <h1>My appointments</h1>
-      <p><Link href="/doctors">Book another</Link></p>
+      {isPatient && <p><Link href="/doctors">Book another</Link></p>}
       {appts.length === 0 && <p>No appointments yet.</p>}
       {appts.map((a) => {
         const s = slotOf(a.slots);
