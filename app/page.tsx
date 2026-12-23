@@ -14,11 +14,11 @@ async function signOut() {
 
 const css = `
   .cb-page {
-    --primary: #7B1E3A;
-    --primary-hover: #61162D;
+    --primary: #4A0E1F;
+    --primary-hover: #360916;
     --primary-light: #F8ECEF;
-    --accent: #A8324F;
-    --accent-hover: #8C2842;
+    --accent: #6E1530;
+    --accent-hover: #591026;
     --bg-main: #F8FAFC;
     --bg-tint: #FBF4F5;
     --surface: #FFFFFF;
@@ -26,10 +26,10 @@ const css = `
     --text-muted: #475569;
     --text-light: #64748B;
     --border: #E2E8F0;
-    --success: #A8324F;
+    --success: #6E1530;
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 10px 25px -5px rgba(123, 30, 58, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 20px 35px -10px rgba(123, 30, 58, 0.14);
+    --shadow-md: 0 10px 25px -5px rgba(74, 14, 31, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 20px 35px -10px rgba(74, 14, 31, 0.14);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     color: var(--text-main);
     background: var(--bg-main);
@@ -72,7 +72,7 @@ const css = `
   .cb-btn-primary {
     background: var(--primary);
     color: #FFFFFF !important;
-    box-shadow: 0 4px 12px rgba(123, 30, 58, 0.18);
+    box-shadow: 0 4px 12px rgba(74, 14, 31, 0.18);
   }
 
   .cb-btn-primary:hover {
@@ -83,7 +83,7 @@ const css = `
   .cb-btn-accent {
     background: var(--accent);
     color: #FFFFFF !important;
-    box-shadow: 0 4px 12px rgba(168, 50, 79, 0.22);
+    box-shadow: 0 4px 12px rgba(110, 21, 48, 0.22);
   }
 
   .cb-btn-accent:hover {
@@ -173,7 +173,7 @@ const css = `
   /* Hero */
   .cb-hero {
     padding: 52px 0 72px;
-    background: radial-gradient(circle at 85% 15%, rgba(168, 50, 79, 0.09), transparent 45%),
+    background: radial-gradient(circle at 85% 15%, rgba(110, 21, 48, 0.09), transparent 45%),
                 linear-gradient(180deg, #FFFFFF 0%, var(--bg-main) 100%);
   }
 
@@ -189,7 +189,7 @@ const css = `
     align-items: center;
     gap: 8px;
     background: var(--bg-tint);
-    border: 1px solid rgba(168, 50, 79, 0.25);
+    border: 1px solid rgba(110, 21, 48, 0.25);
     color: var(--primary);
     padding: 6px 14px;
     border-radius: 9999px;
@@ -203,7 +203,7 @@ const css = `
     height: 8px;
     border-radius: 50%;
     background: var(--success);
-    box-shadow: 0 0 0 4px rgba(168, 50, 79, 0.18);
+    box-shadow: 0 0 0 4px rgba(110, 21, 48, 0.18);
   }
 
   .cb-hero h1 {
@@ -318,7 +318,7 @@ const css = `
     position: relative;
     border-radius: 18px;
     overflow: hidden;
-    background: linear-gradient(155deg, #7B1E3A 0%, #8C2842 60%, #A8324F 100%);
+    background: linear-gradient(155deg, #4A0E1F 0%, #591026 60%, #6E1530 100%);
     height: 330px;
     display: flex;
     flex-direction: column;
@@ -346,7 +346,7 @@ const css = `
   }
 
   .cb-badge-live {
-    background: rgba(168, 50, 79, 0.9);
+    background: rgba(110, 21, 48, 0.9);
     padding: 4px 10px;
     border-radius: 9999px;
     font-size: 0.74rem;
@@ -395,7 +395,7 @@ const css = `
   .cb-rx-bar {
     margin-top: 14px;
     background: var(--bg-tint);
-    border: 1px solid rgba(168, 50, 79, 0.22);
+    border: 1px solid rgba(110, 21, 48, 0.22);
     border-radius: 14px;
     padding: 13px 16px;
     display: flex;
@@ -411,8 +411,8 @@ const css = `
 
   .cb-section-tint {
     background: var(--bg-tint);
-    border-top: 1px solid rgba(123, 30, 58, 0.06);
-    border-bottom: 1px solid rgba(123, 30, 58, 0.06);
+    border-top: 1px solid rgba(74, 14, 31, 0.06);
+    border-bottom: 1px solid rgba(74, 14, 31, 0.06);
   }
 
   .cb-sec-head {
@@ -468,7 +468,7 @@ const css = `
   .cb-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
-    border-color: rgba(123, 30, 58, 0.25);
+    border-color: rgba(74, 14, 31, 0.25);
   }
 
   .cb-step-num {
