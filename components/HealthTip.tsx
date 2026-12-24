@@ -37,12 +37,12 @@ export default function HealthTip() {
   return (
     <section
       aria-label="Health tip of the day"
-      style={{ background: "#eaf7f5", padding: "20px 20px", textAlign: "center" }}
+      style={{ background: "#F8ECEF", padding: "20px 20px", textAlign: "center" }}
     >
-      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "#087f80" }}>
+      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "#4A0E1F" }}>
         HEALTH TIP OF THE DAY
       </div>
-      <p style={{ margin: "8px auto 4px", maxWidth: 720, fontSize: 18, color: "#123b42" }}>💚 {tip}</p>
+      <p style={{ margin: "8px auto 4px", maxWidth: 720, fontSize: 18, color: "#360916" }}>💡 {tip}</p>
     </section>
   );
 }
