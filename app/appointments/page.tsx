@@ -88,7 +88,7 @@ export default async function Appointments() {
                 <p>The video link opens 10 minutes before the start time.</p>
               )
             )}
-            {isDoctor && !hasRx.has(a.id) && (a.status === "confirmed" || a.status === "completed") && (
+            {isDoctor && !hasRx.has(a.id) && ((a.status === "confirmed" && s && now >= start - 10 * 60000) || a.status === "completed") && (
               <p><Link href={`/appointments/${a.id}/rx`}>Write prescription</Link></p>
             )}
             {hasRx.has(a.id) && (
