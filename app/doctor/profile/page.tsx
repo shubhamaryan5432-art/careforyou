@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import SignaturePad from "./SignaturePad";
+import PhotoUpload from "./PhotoUpload";
 
 async function saveProfile(formData: FormData) {
   "use server";
@@ -19,6 +20,19 @@ async function saveProfile(formData: FormData) {
       redirect("/doctor/profile?error=" + encodeURIComponent("The signature could not be used. Please sign again."));
     }
     upd.signature = sig;
+  }
+  const photo = String(formData.get("photo") ?? "");
+  if (photo) {
+    const prefix = "data:image/jpeg;base64,";
+    const bad = "/doctor/profile?error=" + encodeURIComponent("Could not save the photo.");
+    if (!photo.startsWith(prefix) || photo.length > 500000) redirect(bad);
+    const { error: upErr } = await sb.storage
+      .from("avatars")
+      .upload(`${user.id}/avatar.jpg`, Buffer.from(photo.slice(prefix.length), "base64"), {
+        contentType: "image/jpeg",
+        upsert: true,
+      });
+    if (upErr) redirect(bad);
   }
   const { error } = await sb.from("doctors").update(upd).eq("id", user.id);
   redirect(error ? "/doctor/profile?error=" + encodeURIComponent("Could not save.") : "/doctor/profile?saved=1");
@@ -41,17 +55,23 @@ export default async function Profile({
     .eq("id", user.id)
     .single();
 
+  const { data: pic } = await sb.storage.from("avatars").createSignedUrl(`${user.id}/avatar.jpg`, 3600);
+
   const box = { display: "block", width: "100%" } as const;
   return (
     <main style={{ maxWidth: 520, margin: "40px auto", padding: 16 }}>
       <h1>My doctor profile</h1>
       <p>
+        {pic?.signedUrl && (
+          <img src={pic.signedUrl} alt="" width={40} height={40} style={{ borderRadius: "50%", objectFit: "cover", verticalAlign: "middle", marginRight: 8 }} />
+        )}
         <b>{me.full_name}</b><br />
         {d?.specialty}<br />
         Registration: {d?.registration_council} / {d?.registration_number}
       </p>
       <p>These details and your signature appear on every prescription you issue.</p>
       <form action={saveProfile} style={{ display: "grid", gap: 12 }}>
+        <PhotoUpload existing={pic?.signedUrl ?? null} />
         <label>Qualification (e.g. MBBS, MD)<input name="qualification" defaultValue={d?.qualification ?? ""} style={box} /></label>
         <label>Contact phone<input name="contact_phone" defaultValue={d?.contact_phone ?? ""} required style={box} /></label>
         <label>Contact email<input name="contact_email" type="email" defaultValue={d?.contact_email ?? ""} style={box} /></label>
