@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 
@@ -20,6 +21,14 @@ const LABEL: Record<string, string> = {
   cancelled: "Cancelled (not paid in time)",
 };
 
+async function removeAppt(form: FormData) {
+  "use server";
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("remove_appointment", { appt: String(form.get("id")) });
+  if (error) throw new Error("Could not remove the appointment");
+  revalidatePath("/appointments");
+}
+
 export default async function Appointments() {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
@@ -30,6 +39,7 @@ export default async function Appointments() {
   const { data } = await sb
     .from("appointments")
     .select("id, status, reason, patient_id, doctor_id, created_at, slots(starts_at, ends_at)")
+    .not("hidden_for", "cs", `{${user.id}}`)
     .order("created_at", { ascending: false });
   const appts = (data ?? []) as unknown as Appt[];
 
@@ -64,6 +74,9 @@ export default async function Appointments() {
         const end = s ? new Date(s.ends_at).getTime() : 0;
         const live = a.status === "confirmed" && now >= start - 10 * 60000 && now <= end + 15 * 60000;
         const isDoctor = a.doctor_id === user.id;
+        const missed = end > 0 && now > end + 15 * 60000;
+        const removable = !hasRx.has(a.id) &&
+          (a.status === "cancelled" || (missed && (a.status === "pending_payment" || a.status === "confirmed")));
         const room = `https://meet.jit.si/carelink-${a.id.replace(/-/g, "")}`;
         return (
           <div key={a.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12, margin: "12px 0" }}>
@@ -93,6 +106,15 @@ export default async function Appointments() {
             )}
             {hasRx.has(a.id) && (
               <p><Link href={`/appointments/${a.id}/prescription`}><b>View prescription</b></Link></p>
+            )}
+            {removable && (
+              <details>
+                <summary>Remove</summary>
+                <form action={removeAppt}>
+                  <input type="hidden" name="id" value={a.id} />
+                  <button type="submit">Yes, remove from my list</button>
+                </form>
+              </details>
             )}
           </div>
         );
