@@ -685,9 +685,11 @@ export default async function Home() {
                     </div>
                   </div>
                 </div>
+                {isPatientView && (
                 <Link href="/doctors" className="cb-btn cb-btn-accent cb-btn-sm">
                   Book Now →
                 </Link>
+                )}
               </div>
 
               <div className="cb-quick-card">
@@ -792,9 +794,11 @@ export default async function Home() {
                 Comprehensive online consultation for general medical problems, seasonal
                 illnesses, chronic condition follow-ups, and preventive healthcare.
               </p>
-              <Link href="/doctors" className="cb-btn cb-btn-primary cb-btn-sm">
+              {isPatientView && (
+                <Link href="/doctors" className="cb-btn cb-btn-primary cb-btn-sm">
                 View General Physicians →
               </Link>
+                )}
             </div>
 
             <div className="cb-card">
@@ -815,7 +819,7 @@ export default async function Home() {
       </section>
 
             <HealthTip />
-            <Concerns />
+            {isPatientView && <Concerns />}
       {/* How It Works */}
       <section id="how" className="cb-section cb-section-tint">
         <div className="cb-container">
