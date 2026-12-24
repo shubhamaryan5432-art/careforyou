@@ -15,7 +15,7 @@ const CONCERNS: [string, string][] = [
 ];
 
 export default function Concerns() {
-  const note = { margin: "6px 0", fontSize: 14, color: "#4a6b71" } as const;
+  const note = { margin: "6px 0", fontSize: 14, color: "#5c474c" } as const;
   return (
     <section className="cb-section">
       <div className="cb-container">
@@ -31,7 +31,7 @@ export default function Concerns() {
               href="/doctors"
               style={{
                 display: "block", textAlign: "center", padding: "18px 12px", background: "#fff",
-                border: "1px solid #dbe9e6", borderRadius: 16, color: "#123b42", textDecoration: "none",
+                border: "1px solid #ead3d9", borderRadius: 16, color: "#360916", textDecoration: "none",
                 fontWeight: 600,
               }}
             >
