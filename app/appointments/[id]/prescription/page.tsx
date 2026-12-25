@@ -155,7 +155,7 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
             <div className="sign">
               <b>{drName}</b>
               {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
-              <div>Electronically signed on {fmt(rx.signed_at)} (IST)</div>
+              <div>Digitally signed on {fmt(rx.signed_at)} (IST)</div>
             </div>
           </div>
         </div>
