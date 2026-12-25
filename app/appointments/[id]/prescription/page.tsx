@@ -62,7 +62,14 @@ const css = `
     @page { size: A4; margin: 10mm; }
     .no-print { display: none !important; }
     main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
-    .sheet { border: none; padding: 0; margin: 0; font-size: 13px; }
+    html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
+    body > header, body > nav, body > footer { display: none !important; }
+    .sheet { min-height: 0; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
+    .sheet h3 { margin-top: 8px; }
+    .row, .sheet li { margin: 1px 0; }
+    .sig { padding-top: 8px; }
+    .sig img { max-height: 50px; }
+    .notes { margin-top: 8px; font-size: 9.5px; }
   }
 `;
 
