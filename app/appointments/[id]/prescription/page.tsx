@@ -64,7 +64,7 @@ const css = `
     main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
     html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
     body > header, body > nav, body > footer { display: none !important; }
-    .sheet { min-height: 0; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
+    .sheet { min-height: 260mm; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
     .sheet h3 { margin-top: 8px; }
     .row, .sheet li { margin: 1px 0; }
     .sig { padding-top: 8px; }
@@ -110,7 +110,7 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
           </div>
           <div className="doc">
             <strong>{drName}</strong>
-            <div>{[di?.qualification, di?.specialty].filter(Boolean).join(", ")}</div>
+            <div>{[...new Set([di?.qualification, di?.specialty].filter(Boolean))].join(", ")}</div>
             {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
             <div>{[di?.contact_phone, di?.contact_email].filter(Boolean).join(" | ")}</div>
           </div>
