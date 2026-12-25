@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
+import MedicinePicker from "./MedicinePicker";
 
 const num = (v: FormDataEntryValue | null) => {
   const s = String(v ?? "").trim();
@@ -9,6 +10,13 @@ const num = (v: FormDataEntryValue | null) => {
   return Number.isFinite(n) ? n : null;
 };
 const txt = (v: FormDataEntryValue | null, max = 1000) => String(v ?? "").trim().slice(0, max) || null;
+
+// Writing opens 10 minutes before the consultation starts
+function canWrite(appt: { status: string; slots: unknown }) {
+  if (appt.status === "completed") return true;
+  const slot = (Array.isArray(appt.slots) ? appt.slots[0] : appt.slots) as { starts_at: string } | null;
+  return appt.status === "confirmed" && !!slot && Date.now() >= new Date(slot.starts_at).getTime() - 10 * 60000;
+}
 
 async function saveRx(formData: FormData) {
   "use server";
@@ -19,8 +27,9 @@ async function saveRx(formData: FormData) {
   const back = `/appointments/${id}/rx`;
   const fail = (m: string) => redirect(`${back}?error=${encodeURIComponent(m)}`);
 
-  const { data: appt } = await sb.from("appointments").select("patient_id, doctor_id").eq("id", id).maybeSingle();
+  const { data: appt } = await sb.from("appointments").select("patient_id, doctor_id, status, slots(starts_at)").eq("id", id).maybeSingle();
   if (!appt || appt.doctor_id !== user.id) redirect("/appointments");
+  if (!canWrite(appt)) redirect("/appointments");
   const { data: doc } = await sb
     .from("doctors")
     .select("specialty, registration_council, registration_number, qualification, contact_phone, contact_email, signature")
@@ -88,7 +97,7 @@ export default async function RxPage({
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
-  const { data: appt } = await sb.from("appointments").select("doctor_id, patient_id").eq("id", id).maybeSingle();
+  const { data: appt } = await sb.from("appointments").select("doctor_id, patient_id, status, slots(starts_at)").eq("id", id).maybeSingle();
   if (!appt || appt.doctor_id !== user.id) redirect("/appointments");
   const { data: existing } = await sb.from("prescriptions").select("id").eq("appointment_id", id).maybeSingle();
   if (existing) redirect(`/appointments/${id}/prescription`);
@@ -104,6 +113,9 @@ export default async function RxPage({
       </main>
     );
   }
+
+  if (!canWrite(appt)) redirect("/appointments");
+  const { data: meds } = await sb.from("medicines").select("id, name, usual, list").order("name");
 
   const box = { display: "block", width: "100%" } as const;
   return (
@@ -132,7 +144,8 @@ export default async function RxPage({
         <label>Family history<textarea name="family_history" rows={3} style={box} /></label>
         <label>Investigations (if any)<textarea name="investigations" rows={3} style={box} /></label>
         <label>Diagnosis (provisional)<input name="diagnosis" required style={box} /></label>
-        <label>Medicines (one per line: name, dose, how long)<textarea name="medicines" rows={5} required style={box} /></label>
+        <MedicinePicker meds={meds ?? []} />
+        <p><Link href="/doctor/medicines" target="_blank">Manage my medicine list</Link></p>
         <label>Advice<textarea name="advice" rows={3} style={box} /></label>
         <label>Follow-up<input name="follow_up" style={box} /></label>
         <button type="submit">Sign and save prescription</button>
