@@ -64,7 +64,7 @@ const css = `
     main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
     html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
     body > header, body > nav, body > footer { display: none !important; }
-    .sheet { min-height: 260mm; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
+    .sheet { min-height: min(245mm, 92vh); border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
     .sheet h3 { margin-top: 8px; }
     .row, .sheet li { margin: 1px 0; }
     .sig { padding-top: 8px; }
@@ -155,7 +155,7 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
             <div className="sign">
               <b>{drName}</b>
               {di?.registration_number && <div>Reg. No: {di.registration_council} / {di.registration_number}</div>}
-              <div>Digitally signed on {fmt(rx.signed_at)} (IST)</div>
+              <div>Electronically signed on {fmt(rx.signed_at)} (IST)</div>
             </div>
           </div>
         </div>
