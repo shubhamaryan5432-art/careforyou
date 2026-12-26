@@ -64,7 +64,7 @@ const css = `
     main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
     html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
     body > header, body > nav, body > footer { display: none !important; }
-    .sheet { min-height: min(245mm, 92vh); border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
+    .sheet { min-height: 0; zoom: 0.85; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
     .sheet h3 { margin-top: 8px; }
     .row, .sheet li { margin: 1px 0; }
     .sig { padding-top: 8px; }
