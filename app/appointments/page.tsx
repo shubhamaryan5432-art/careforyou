@@ -2,6 +2,7 @@ import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
+import ReportUpload from "./ReportUpload";
 
 const IST = "Asia/Kolkata";
 type Slot = { starts_at: string; ends_at: string };
@@ -60,6 +61,16 @@ export default async function Appointments() {
   (pats ?? []).forEach((p) => names.set(p.id, p.full_name ?? "Patient"));
   const hasRx = new Set((rxs ?? []).map((r) => r.appointment_id));
 
+  const reports = new Map<string, { name: string; url: string }[]>();
+  await Promise.all(
+    appts.map(async (a) => {
+      const { data: files } = await sb.storage.from("reports").list(a.id);
+      if (!files?.length) return;
+      const { data: signed } = await sb.storage.from("reports").createSignedUrls(files.map((f) => `${a.id}/${f.name}`), 3600);
+      reports.set(a.id, files.map((f, i) => ({ name: f.name.replace(/^\d+-/, ""), url: signed?.[i]?.signedUrl ?? "" })));
+    })
+  );
+
   const slotOf = (s: Appt["slots"]) => (Array.isArray(s) ? s[0] : s);
   const now = Date.now();
 
@@ -106,6 +117,12 @@ export default async function Appointments() {
             )}
             {hasRx.has(a.id) && (
               <p><Link href={`/appointments/${a.id}/prescription`}><b>View prescription</b></Link></p>
+            )}
+            {reports.get(a.id)?.map((f, i) => (
+              <div key={i}><a href={f.url} target="_blank" rel="noopener noreferrer">📎 {f.name}</a></div>
+            ))}
+            {!isDoctor && a.patient_id === user.id && (a.status === "confirmed" || a.status === "completed") && (
+              <ReportUpload appointmentId={a.id} />
             )}
             {removable && (
               <details>
