@@ -4,6 +4,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { SITE } from "@/lib/site";
 import HealthTip from "@/components/HealthTip";
 import Concerns from "@/components/Concerns";
+import Snowfall from "@/components/Snowfall";
 
 async function signOut() {
   "use server";
@@ -618,6 +619,7 @@ export default async function Home() {
   return (
     <div className="cb-page">
       <style>{css}</style>
+      <Snowfall />
 
       {/* Sticky Navigation */}
       <header className="cb-nav">
