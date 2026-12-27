@@ -62,21 +62,26 @@ async function register(form: FormData) {
   redirect(`/walk-in/${visit!.id}`);
 }
 
-export default async function WalkIn({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+export default async function WalkIn({ searchParams }: { searchParams: Promise<{ error?: string; reg?: string }> }) {
+  const { error, reg: rawReg } = await searchParams;
+  const reg = String(rawReg ?? "").trim().toUpperCase().slice(0, 20);
   const { sb, role } = await session();
   const staff = role === "doctor" || role === "admin";
 
   const { data: docs } = role === "admin" ? await sb.from("doctor_directory").select("id, full_name") : { data: null };
-  const { data } = await sb.from("walk_in_visits")
-    .select("id, patient_name, visit_date, registration_no")
-    .order("created_at", { ascending: false }).limit(50);
+  let query = sb.from("walk_in_visits").select("id, patient_name, visit_date, registration_no");
+  if (reg) query = query.eq("registration_no", reg);
+  const { data } = await query.order("created_at", { ascending: false }).limit(50);
 
   const visits = await Promise.all((data ?? []).map(async (v: any) => {
     const { data: files } = await sb.storage.from("walkin").list(v.id);
     const paths = (files ?? []).map((f) => `${v.id}/${f.name}`);
     const { data: signed } = paths.length ? await sb.storage.from("walkin").createSignedUrls(paths, 3600) : { data: [] };
-    return { ...v, urls: (signed ?? []).map((s) => s.signedUrl) };
+    const docs = (signed ?? []).map((s, i) => {
+      const f = paths[i].split("/")[1].match(/^followup-(\d{4})-(\d{2})-(\d{2})-/);
+      return { url: s.signedUrl, label: f ? `Follow-up ${f[3]}/${f[2]}/${f[1]}` : "Visit prescription" };
+    });
+    return { ...v, docs };
   }));
 
   const box = { display: "block", width: "100%" } as const;
@@ -102,12 +107,19 @@ export default async function WalkIn({ searchParams }: { searchParams: Promise<{
           <button type="submit">Register and open sheet</button>
         </form>
       )}
-      {visits.length === 0 && <p>No visits yet.</p>}
-      {visits.map((v) => (
+      {staff && (
+        <form method="get" style={{ display: "grid", gap: 8, margin: "24px 0" }}>
+          <label>Follow-up: patient registration number<input name="reg" defaultValue={reg} placeholder="CFY-2612-0002" required style={box} /></label>
+          <button type="submit">Find patient</button>
+          {reg && <Link href="/walk-in">Show all</Link>}
+        </form>
+      )}
+      {visits.length === 0 && <p>{reg ? "No walk-in visit found for this number." : "No visits yet."}</p>}
+      {visits.map((v, i) => (
         <div key={v.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12, margin: "12px 0" }}>
           <b>{v.patient_name}</b> {v.registration_no}<div>{v.visit_date}</div>
-          {v.urls.map((u: string, i: number) => <div key={u}><a href={u} target="_blank" rel="noopener noreferrer">📎 Scanned prescription {i + 1}</a></div>)}
-          {staff && <><p><Link href={`/walk-in/${v.id}`}>Print blank sheet</Link></p><ScanUpload visitId={v.id} /></>}
+          {v.docs.map((d: { url: string; label: string }) => <div key={d.url}><a href={d.url} target="_blank" rel="noopener noreferrer">📎 {d.label}</a></div>)}
+          {staff && <><p><Link href={`/walk-in/${v.id}`}>Print blank sheet</Link></p>{!reg && <ScanUpload visitId={v.id} />}{reg && i === 0 && <ScanUpload visitId={v.id} followUp />}</>}
         </div>
       ))}
     </main>
