@@ -64,7 +64,10 @@ async function register(form: FormData) {
 
 export default async function WalkIn({ searchParams }: { searchParams: Promise<{ error?: string; reg?: string }> }) {
   const { error, reg: rawReg } = await searchParams;
-  const reg = String(rawReg ?? "").trim().toUpperCase().slice(0, 20);
+  const prefix = "CFY-" + new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(2, 7).replace("-", "") + "-";
+  const typed = String(rawReg ?? "").trim().toUpperCase().slice(0, 20);
+  // Only the prefix means no search; a short number is padded, so CFY-2612-2 finds CFY-2612-0002
+  const reg = /^CFY-\d{4}-?$/.test(typed) ? "" : typed.replace(/-(\d{1,3})$/, (_, n) => "-" + n.padStart(4, "0"));
   const { sb, role } = await session();
   const staff = role === "doctor" || role === "admin";
 
@@ -109,7 +112,7 @@ export default async function WalkIn({ searchParams }: { searchParams: Promise<{
       )}
       {staff && (
         <form method="get" style={{ display: "grid", gap: 8, margin: "24px 0" }}>
-          <label>Follow-up: patient registration number<input name="reg" defaultValue={reg} placeholder="CFY-2612-0002" required style={box} /></label>
+          <label>Follow-up: patient registration number<input name="reg" key={reg} defaultValue={reg || prefix} required style={box} /></label>
           <button type="submit">Find patient</button>
           {reg && <Link href="/walk-in">Show all</Link>}
         </form>
