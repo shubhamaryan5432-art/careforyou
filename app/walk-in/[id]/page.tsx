@@ -15,8 +15,11 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
   const { data: doc } = await sb.from("doctor_directory").select("*").eq("id", v.doctor_id).maybeSingle();
   const { data: di } = await sb.from("doctors").select("qualification, registration_council, registration_number").eq("id", v.doctor_id).maybeSingle();
   const m = "#4A0E1F";
-  const space = (title: string, h: number) => (
-    <div style={{ height: `${h}mm`, borderTop: "1px solid #E3C9CF", paddingTop: 4, color: m, fontWeight: 700 }}>{title}</div>
+  const head = (title: string) => (
+    <div style={{ marginTop: 8, marginBottom: 4, paddingBottom: 2, color: m, fontWeight: 700, borderBottom: "1px solid #E3C9CF" }}>{title}</div>
+  );
+  const row = (label: string, h: number) => (
+    <div style={{ height: `${h}mm`, width: 140, color: m, fontWeight: 700 }}>{label}</div>
   );
 
   return (
@@ -35,7 +38,10 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
       </div>
       <div className="sheet" style={{ background: "#fff", color: "#111", fontSize: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: `3px solid ${m}`, paddingBottom: 8 }}>
-          <b style={{ color: m, fontSize: 24 }}>✚ Care for You</b>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, color: m, fontSize: 24, fontWeight: 800 }}>
+            <span style={{ width: 38, height: 38, borderRadius: 10, background: m, color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>✚</span>
+            Care for You
+          </div>
           <div style={{ textAlign: "right", fontSize: 12 }}>
             <b style={{ fontSize: 16, color: m }}>{doc?.full_name}</b>
             <div>{di?.qualification}</div>
@@ -47,14 +53,29 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
           <b>Age:</b> {v.age} &nbsp; <b>Gender:</b> {v.gender} &nbsp; <b>Phone:</b> {v.phone}<br />
           <b>Address:</b> {v.address}
         </p>
-        <p>BP: ______ &nbsp; Pulse: ______ &nbsp; Temp: ______ &nbsp; SpO2: ______ &nbsp; Weight: ______</p>
-        {space("Complaints and history", 35)}
-        {space("Examination", 35)}
-        {space("Diagnosis", 18)}
-        {space("℞ Medicines", 70)}
-        {space("Advice and follow-up", 25)}
-        <div style={{ textAlign: "right", marginTop: "10mm" }}>
-          ______________________<br />Signature of {doc?.full_name}
+        {head("Vitals")}
+        <div style={{ marginBottom: 6 }}>
+          <b>BP:</b> ______ &nbsp; <b>Pulse:</b> ______ &nbsp; <b>Temperature:</b> ______ &nbsp; <b>SpO2%:</b> ______ &nbsp; <b>Weight:</b> ______ &nbsp; <b>Height:</b> ______
+        </div>
+        {head("History and investigations")}
+        {row("Chief complaints", 15)}
+        {row("Past history", 14)}
+        {row("Family history", 9)}
+        {row("Investigations", 15)}
+        {head("Examination")}
+        <div style={{ height: "22mm" }} />
+        {head("Diagnosis (provisional)")}
+        <div style={{ height: "10mm" }} />
+        {head("℞ Medicines")}
+        <div style={{ height: "52mm" }} />
+        {head("Plan")}
+        {row("Advice", 16)}
+        {row("Follow-up", 7)}
+        <div style={{ marginTop: "10mm", display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ minWidth: 240, textAlign: "center", borderTop: `1px solid ${m}`, paddingTop: 4, fontSize: 12 }}>
+            <b>{doc?.full_name}</b>
+            <div>Reg. No: {di?.registration_council} / {di?.registration_number}</div>
+          </div>
         </div>
         <p style={{ fontSize: 10, borderTop: `2px solid ${m}`, paddingTop: 4 }}>
           In-clinic consultation. Valid only when signed by the doctor.<br />Please bring this prescription and reports at follow-up.
