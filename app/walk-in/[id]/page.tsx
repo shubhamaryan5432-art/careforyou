@@ -57,7 +57,7 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
           ______________________<br />Signature of {doc?.full_name}
         </div>
         <p style={{ fontSize: 10, borderTop: `2px solid ${m}`, paddingTop: 4 }}>
-          In-clinic consultation. Valid only when signed by the doctor.
+          In-clinic consultation. Valid only when signed by the doctor.<br />Please bring this prescription and reports at follow-up.
         </p>
       </div>
     </main>
