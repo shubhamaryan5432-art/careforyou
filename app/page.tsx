@@ -919,6 +919,10 @@ export default async function Home() {
                   </Link>
                 )}
 
+                <Link href="/walk-in" className="cb-btn cb-btn-outline cb-btn-sm">
+                  {role === "patient" ? "My Clinic Visits" : "Walk-in Patients"}
+                </Link>
+
                 <form action={signOut} style={{ margin: 0 }}>
                   <button type="submit" className="cb-btn cb-btn-outline cb-btn-sm">
                     Sign out
