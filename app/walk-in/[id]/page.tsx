@@ -78,7 +78,7 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
           </div>
         </div>
         <p style={{ fontSize: 10, borderTop: `2px solid ${m}`, paddingTop: 4 }}>
-          In-clinic consultation. Valid only when signed by the doctor.<br />Please bring this prescription and reports at follow-up.
+          In-clinic consultation. Valid only when signed by the doctor.<br />This prescription is valid only for the period and dosage advised.<br />Please bring this prescription and reports at follow-up.<br />This prescription is not valid for medico-legal purposes.
         </p>
       </div>
     </main>
