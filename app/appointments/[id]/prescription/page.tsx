@@ -146,8 +146,8 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
 
         <div className="notes">
           <b>Note:</b>
-          <div>● Teleconsultation based on patient/caregiver information. • Diagnosis and treatment are provisional; in-person examination advised.</div>
-          <div>● Valid only for the period and dosage advised • Confidential, for the intended recipient; not valid for medico-legal purposes.</div>
+          <div>● Teleconsultation based on patient/caregiver information. ● Diagnosis and treatment are provisional; in-person examination advised.</div>
+          <div>● Valid only for the period and dosage advised ● Confidential, for the intended recipient; not valid for medico-legal purposes.</div>
         </div>
 
         <div className="sig">
