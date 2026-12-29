@@ -58,12 +58,16 @@ const css = `
     main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
     html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
     body > header, body > nav, body > footer { display: none !important; }
-    .sheet { min-height: 0; zoom: 0.85; border: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.35; }
+    .sheet { min-height: 255mm; border: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 1.4; }
     .sheet h3 { margin-top: 8px; }
     .row, .sheet li { margin: 1px 0; }
     .sig { padding-top: 8px; }
     .sig img { max-height: 50px; }
-    .notes { margin-top: 8px; font-size: 9.5px; }
+    .notes { margin-top: auto; font-size: 10px; }
+    /* Apple browsers add larger margins, so print smaller there */
+    @supports (font: -apple-system-body) {
+      .sheet { min-height: 0; zoom: 0.85; font-size: 12px; }
+    }
   }
 `;
 
@@ -146,8 +150,8 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
 
         <div className="notes">
           <b>Note:</b>
-          <div>● Teleconsultation based on patient/caregiver information.● Diagnosis and treatment are provisional; in-person examination advised.</div>
-          <div>● Valid only for the period and dosage advised.● Confidential, for the intended recipient; not valid for medico-legal purposes.</div>
+          <div>● Teleconsultation based on patient/caregiver information. ● Diagnosis and treatment are provisional; in-person examination advised.</div>
+          <div>● Valid only for the period and dosage advised. ● Confidential, for the intended recipient; not valid for medico-legal purposes.</div>
         </div>
 
         <div className="sig">
