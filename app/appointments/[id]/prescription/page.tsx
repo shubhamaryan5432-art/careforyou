@@ -13,7 +13,7 @@ type Vitals = { bp?: string | null; pulse?: string | null; temp?: string | null;
 type Rx = {
   patient_id: string; diagnosis: string; medicines: string[]; advice: string | null; follow_up: string | null;
   patient_age: number | null; patient_gender: string | null; weight_kg: number | null; height_cm: number | null;
-  vitals: Vitals | null; past_history: string | null; family_history: string | null; investigations: string | null;
+  vitals: Vitals | null; chief_complaints: string | null; past_history: string | null; family_history: string | null; investigations: string | null;
   doctor_info: DocInfo | null; signed_at: string;
 };
 type SlotRow = { starts_at: string };
@@ -134,7 +134,8 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
           </>
         )}
 
-        {(rx.past_history || rx.family_history || rx.investigations) && <h3>History and investigations</h3>}
+        {(rx.chief_complaints || rx.past_history || rx.family_history || rx.investigations) && <h3>History and investigations</h3>}
+        <Row k="Chief complaints" v={rx.chief_complaints} />
         <Row k="Past history" v={rx.past_history} />
         <Row k="Family history" v={rx.family_history} />
         <Row k="Investigations" v={rx.investigations} />
