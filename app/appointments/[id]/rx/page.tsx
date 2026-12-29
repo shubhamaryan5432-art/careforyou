@@ -67,6 +67,7 @@ async function saveRx(formData: FormData) {
       temp: txt(formData.get("temp"), 10),
       spo2: txt(formData.get("spo2"), 10),
     },
+    chief_complaints: txt(formData.get("chief_complaints")),
     past_history: txt(formData.get("past_history")),
     family_history: txt(formData.get("family_history")),
     investigations: txt(formData.get("investigations")),
@@ -140,6 +141,7 @@ export default async function RxPage({
           <label>Temperature<input name="temp" style={box} /></label>
           <label>SpO2 (%)<input name="spo2" style={box} /></label>
         </fieldset>
+        <label>Chief complaints<textarea name="chief_complaints" rows={3} style={box} /></label>
         <label>Past illness history<textarea name="past_history" rows={3} style={box} /></label>
         <label>Family history<textarea name="family_history" rows={3} style={box} /></label>
         <label>Investigations (if any)<textarea name="investigations" rows={3} style={box} /></label>
