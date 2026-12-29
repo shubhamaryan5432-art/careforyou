@@ -71,15 +71,16 @@ export default async function Sheet({ params }: { params: Promise<{ id: string }
         {head("Plan")}
         {row("Advice", 16)}
         {row("Follow-up", 7)}
+        <div style={{ fontSize: 10, borderTop: `2px solid ${m}`, paddingTop: 4, marginTop: 8 }}>
+          <div>● In-clinic consultation; valid only when signed by the doctor. ● Valid only for the period and dosage advised.</div>
+          <div>● Bring this prescription and reports at follow-up. ● Not valid for medico-legal purposes.</div>
+        </div>
         <div style={{ marginTop: "10mm", display: "flex", justifyContent: "flex-end" }}>
           <div style={{ minWidth: 240, textAlign: "center", borderTop: `1px solid ${m}`, paddingTop: 4, fontSize: 12 }}>
             <b>{doc?.full_name}</b>
             <div>Reg. No: {di?.registration_council} / {di?.registration_number}</div>
           </div>
         </div>
-        <p style={{ fontSize: 10, borderTop: `2px solid ${m}`, paddingTop: 4 }}>
-          In-clinic consultation. Valid only when signed by the doctor.<br />This prescription is valid only for the period and dosage advised.<br />Please bring this prescription and reports at follow-up.<br />This prescription is not valid for medico-legal purposes.
-        </p>
       </div>
     </main>
   );
