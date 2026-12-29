@@ -18,12 +18,6 @@ type Rx = {
 };
 type SlotRow = { starts_at: string };
 
-const NOTES = [
-  "This prescription is issued through a teleconsultation by the RMP based on information shared by the patient/ caregiver.",
-  "The diagnosis and treatment are provisional. An in-person visit to a registered medical practitioner is advised for thorough examination.",
-  "The prescription is valid only for the period and dosage advised.",
-  "The contents of this prescription are confidential and meant solely for the intended recipient. It is not valid for medico-legal purposes.",
-];
 
 function Row({ k, v }: { k: string; v: string | number | null | undefined }) {
   if (v === null || v === undefined || v === "") return null;
@@ -53,11 +47,11 @@ const css = `
   .rx { font-size: 22px; }
   .sheet ol { margin: 4px 0; padding-left: 22px; }
   .sheet li { margin: 3px 0; }
-  .sig { margin-top: auto; padding-top: 16px; display: flex; justify-content: flex-end; break-inside: avoid; }
+  .sig { padding-top: 16px; display: flex; justify-content: flex-end; break-inside: avoid; }
   .sig > div { min-width: 240px; text-align: center; }
   .sig img { display: block; margin: 0 auto; max-width: 200px; max-height: 70px; opacity: 0.6; }
   .sign { border-top: 1px solid var(--m); margin-top: 4px; padding-top: 4px; font-size: 12px; }
-  .notes { margin-top: 12px; padding-top: 6px; border-top: 2px solid var(--m); font-size: 10.5px; line-height: 1.3; color: #333; break-inside: avoid; }
+  .notes { margin-top: auto; padding-top: 6px; border-top: 2px solid var(--m); font-size: 10.5px; line-height: 1.3; color: #333; break-inside: avoid; }
   @media print {
     @page { size: A4; margin: 10mm; }
     .no-print { display: none !important; }
@@ -150,6 +144,12 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
         <Row k="Advice" v={rx.advice} />
         <Row k="Follow-up" v={rx.follow_up} />
 
+        <div className="notes">
+          <b>Note:</b>
+          <div>● Teleconsultation based on patient/caregiver information. • Diagnosis and treatment are provisional; in-person examination advised.</div>
+          <div>● Valid only for the period and dosage advised • Confidential, for the intended recipient; not valid for medico-legal purposes.</div>
+        </div>
+
         <div className="sig">
           <div>
             {di?.signature && <img src={di.signature} alt="Doctor signature" />}
@@ -159,11 +159,6 @@ export default async function PrescriptionView({ params }: { params: Promise<{ i
               <div>Electronically signed on {fmt(rx.signed_at)} (IST)</div>
             </div>
           </div>
-        </div>
-
-        <div className="notes">
-          <b>Note:</b>
-          <ol>{NOTES.map((n, i) => <li key={i}>{n}</li>)}</ol>
         </div>
       </div>
     </main>
